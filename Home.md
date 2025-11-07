@@ -40,38 +40,6 @@ GLOBAL OPTIONS:
    --print-version, -v                 Print the version of StatsAgent (default: false)
 ```
 
-```mermaid
-
-graph TD
-    A[Network Traffic] -->|Capture| B[StatsAgent]
-    B --> C{Protocol Parser}
-    C -->|SIP| D[SIP Parser]
-    C -->|RTP| E[RTP Parser]
-    C -->|Other| F[Other Protocols]
-    
-    D -->|HEP3| G[HEP Encapsulation]
-    E -->|HEP3| G
-    F -->|HEP3| G
-    
-    G --> H{Output}
-    H -->|TCP| I[HEP Server/HOMER]
-    H -->|UDP| I
-    
-    B --> J[File Writer]
-    J -->|PCAP| K[PCAP Files]
-    J -->|RTP| L[RTP Files]
-    
-    M[Config File] --> B
-    N[CLI Parameters] --> B
-
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#bbf,stroke:#333,stroke-width:2px
-    style C fill:#dfd,stroke:#333,stroke-width:2px
-    style G fill:#fdd,stroke:#333,stroke-width:2px
-    style I fill:#ddf,stroke:#333,stroke-width:2px
-    style J fill:#ffd,stroke:#333,stroke-width:2px
-
-```
 
 
 ## Architecture Overview
